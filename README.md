@@ -104,7 +104,15 @@ Useful options: `--out DIR` changes the output directory, `--no-bands` skips the
 If you use NeurFock, please cite:
 
 ```bibtex
-@misc{zeng2026navigatingkohnshamenergylandscape, title={Navigating the Kohn-Sham Energy Landscape with Neural Fock Flow}, author={Yuxuan Zeng and Xiaodong Cao and Taoyuze Lv and Zhicheng Zhong}, year={2026}, eprint={2612.11410}, archivePrefix={arXiv}, primaryClass={cond-mat.mtrl-sci}, url={https://arxiv.org/abs/2612.11410}, }
+@misc{zeng2026navigatingkohnshamenergylandscape,
+      title={Navigating the Kohn-Sham Energy Landscape with Neural Fock Flow}, 
+      author={Yuxuan Zeng and Xiaodong Cao and Taoyuze Lv and Zhicheng Zhong},
+      year={2026},
+      eprint={2612.11410},
+      archivePrefix={arXiv},
+      primaryClass={cond-mat.mtrl-sci},
+      url={https://arxiv.org/abs/2612.11410}, 
+}
 ```
 
 The same entry is in [`CITATION.bib`](CITATION.bib). The implementation uses [PySCF](https://github.com/pyscf/pyscf), [gpu4pyscf](https://github.com/pyscf/gpu4pyscf), and [e3nn](https://e3nn.org), and builds on the BOA construction of Klockow *et al.* (ICLR 2026).
