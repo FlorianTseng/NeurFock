@@ -1,0 +1,52 @@
+{
+  "seed": 42,
+  "batch": 48,
+  "microbatch": 12,
+  "batch_window": 48,
+  "cache_materials": 16,
+  "cache_paths": 16,
+  "matgpu_capacity": 16,
+  "steps": 20000,
+  "warmup": 200,
+  "learning_rate": 0.0005,
+  "minimum_learning_rate": 1e-05,
+  "weight_decay": 1e-06,
+  "clip_grad_norm": 1.0,
+  "log_every": 20,
+  "print_every": 200,
+  "probe_every": 500,
+  "save_every": 1000,
+  "freeze_steps": [
+    2000,
+    5000,
+    10000,
+    15000,
+    20000
+  ],
+  "loss": {
+    "w_probe": 1.0,
+    "w_diff_abs": 1.0
+  },
+  "model": {
+    "arch": "e3_ao",
+    "ao_channels": 32,
+    "n_quad_pairs": 16,
+    "layers": 4,
+    "atom_cutoff": 5.0,
+    "probe_cutoff": 5.5,
+    "gto_cutoff": 6.5,
+    "n_rbf_atom": 24,
+    "n_rbf_probe": 32,
+    "n_rbf_ang": 10,
+    "edge_dim": 64,
+    "lmax_atom_sh": 3,
+    "lmax_probe": 4,
+    "k_mult": 12,
+    "k_psi": 8,
+    "k_phi": 8,
+    "mlp_width": 256,
+    "avg_deg": 24.0,
+    "output_scale_const": 1.0,
+    "precision": "float32"
+  }
+}

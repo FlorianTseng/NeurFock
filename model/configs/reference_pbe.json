@@ -1,0 +1,9 @@
+{
+  "settings": {
+    "xc": "PBE",
+    "basis_family": "DZVP-MOLOPT-SR-GTH",
+    "pseudo_family": "GTH-PBE",
+    "ke_cutoff_Ha": 200.0,
+    "element_parameters_sha256": "39f543f8105fd61cff4f039369e2e852889ed113fc1ba00fee19a7f57c628b08"
+  }
+}

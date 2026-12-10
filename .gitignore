@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.npz
+*.npy
+runs/
+predictions/
+cache/
+logs/
+datasets/
+workspace/
+.env
+DATA/
+pilot/
