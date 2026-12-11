@@ -14,6 +14,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 pip install gpu4pyscf-cuda12x==1.8.1
 python tests/test_gto_exact.py
+python tests/test_equivariance.py
 ```
 
 Run all commands from the repository root. On non-x86 platforms, build [gpu4pyscf](https://github.com/pyscf/gpu4pyscf) from source instead of using the pip line above.
@@ -82,10 +83,10 @@ The general model is intended for its 24 training elements; the list is on the r
 wget https://github.com/FlorianTseng/NeurFock/releases/download/weights-v1/neurfock-general.tar.gz
 tar xzf neurfock-general.tar.gz
 
-python -m nf_e3.predict --weights neurfock-general/best_diff.pt my_structure.cif
+python -m nf_e3.predict --weights neurfock-general/best_diff.pt examples/generic/mp-625996.extxyz
 ```
 
-Or predict with your own checkpoint:
+Bundled example structures for each `--kind` are under `examples/`. Or predict with your own checkpoint:
 
 ```bash
 python -m nf_e3.predict --weights DATA/runs/<name>/best_diff.pt my_structure.cif

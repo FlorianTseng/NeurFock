@@ -13,7 +13,7 @@
 #SBATCH --gres=gpu:1
 #SBATCH --output=logs/label-%A_%a.out
 set -euo pipefail
-cd "$(dirname "$0")/.."            # repository root
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"  # repository root (submit from the repository root)
 source /path/to/venv/bin/activate  # EDIT: python environment with the requirements installed
 DATASET=$(realpath "$1")
 # copy i of n takes every n-th material

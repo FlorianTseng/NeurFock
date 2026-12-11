@@ -34,7 +34,7 @@ HA_TO_MEV = 27211.386245988
 HA_TO_EV = 27.211386245988
 HA_BOHR_TO_MEV_A = HA_TO_MEV / 0.529177210903       # 51422 meV/A per Hartree/Bohr
 # FFT cutoffs (Ha). The DFT reference and the flow use FLOW_KE: general crystals the same as the training
-# labels (200); the specialist systems use a lower cutoff, the one behind their accuracy table in the README.
+# labels (200); the specialist systems use the lower cutoffs used for their published benchmarks.
 # BAND_KE is the cutoff of the band-structure step.
 FLOW_KE = dict(generic=200.0, mos2=45.0, cnt=35.0, sic=45.0)
 BAND_KE = dict(generic=45.0, mos2=40.0, cnt=25.0, sic=40.0)
@@ -398,7 +398,7 @@ def save_band_figure(out_png: Path, title: str, x, ticks, klabels, e_dft, e_nf, 
     plt.close(fig)
 
 
-def evaluate(pack, path: Path, kind: str, out_dir: Path, with_bands=True, with_dft=True) -> dict:
+def evaluate(pack, path: Path, kind: str, out_dir: Path, with_bands=True, with_dft=True, force_bands=False) -> dict:
     """One structure: build the cell, (PBE reference), run the flow, compute the errors, draw the bands."""
     import cupy as cp
     from ase.io import read
@@ -468,7 +468,7 @@ def evaluate(pack, path: Path, kind: str, out_dir: Path, with_bands=True, with_d
     model.clear_cache()
 
     # 5. bands: frozen densities; the NeurFock line with the smaller error is kept (direct or posterior)
-    if with_bands and nao > HUGE_NAO:
+    if with_bands and not force_bands and nao > HUGE_NAO:
         with_bands = False
         rec['band_skipped'] = (f'{nao} orbitals: the band step needs tens of GB of host memory; pass --bands to force it')
     if with_bands:
@@ -528,7 +528,7 @@ def main():
         out_dir = args.out / path.stem
         out_dir.mkdir(parents=True, exist_ok=True)
         try:
-            rec = evaluate(pack, path, args.kind, out_dir, with_bands or args.bands, not args.no_dft)
+            rec = evaluate(pack, path, args.kind, out_dir, with_bands or args.bands, not args.no_dft, force_bands=args.bands)
             print(row(rec), flush=True)
         except Exception as exc:
             rec = dict(id=path.stem, error=f'{type(exc).__name__}: {exc}', traceback=traceback.format_exc())

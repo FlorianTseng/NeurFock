@@ -11,6 +11,6 @@
 #SBATCH --gres=gpu:1               # 4 GPUs also work together (then ask for 128 cores)
 #SBATCH --output=logs/train-%j.out
 set -euo pipefail
-cd "$(dirname "$0")/.."            # repository root
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"  # repository root (submit from the repository root)
 source /path/to/venv/bin/activate  # EDIT: python environment with the requirements installed
 bash scripts/train.sh "$@"
